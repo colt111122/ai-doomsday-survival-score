@@ -1,0 +1,294 @@
+/* 常用颜色集中放在这里。 */
+:root {
+  --ink: #182039;
+  --orange: #ff793e;
+  --paper: #fffdf7;
+  --line: #d7d8dc;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0b1023;
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 背景独立于标题，这样换文案不用改图片。 */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: clamp(340px, 29vw, 490px);
+  background: linear-gradient(transparent 85%, #0b1023),
+              url("city.png") center top / 100% 100% no-repeat;
+}
+header {
+  padding: clamp(44px, 4vw, 76px) 0 0 24%;
+  height: clamp(270px, 23vw, 390px);
+  color: var(--paper);
+  text-shadow: 0 2px 4px #0b102380;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #ff9963;
+  font: bold 15px Consolas, monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(42px, 4.1vw, 72px);
+  margin: 12px 0 9px;
+  line-height: 1.25;
+  text-shadow: 0 4px 0 #0c1127;
+  -webkit-text-stroke: 1px;
+}
+h1 span, .brand svg { color: var(--orange); }
+header p {
+  margin: 0;
+  font-size: clamp(18px, 1.45vw, 24px);
+  letter-spacing: 1.5px;
+}
+
+/* 测评卡片和进度条 */
+main {
+  width: min(804px, 92%);
+  margin: auto;
+  padding: 28px 40px 32px;
+  background: var(--paper);
+  border: 2px solid #0b1023;
+  border-radius: 18px;
+  box-shadow: 0 5px #bbbcc5, 0 14px 32px #04091d80;
+}
+.status, .category, .controls, button, footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status { gap: 20px; }
+.counter {
+  font: bold 17px Consolas, monospace;
+  color: #767986;
+}
+.counter strong {
+  font-size: 30px;
+  color: var(--ink);
+}
+#progress {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+#progress span {
+  flex: 1;
+  height: 9px;
+  border-radius: 2px;
+  background: #e3e3e5;
+}
+#progress .lit { background: var(--orange); }
+.category {
+  padding: 6px 12px;
+  background: #ffeadb;
+  color: #ac4016;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 6px;
+}
+h2 {
+  margin: 22px 0;
+  font-size: 24px;
+  line-height: 1.5;
+  outline: none;
+}
+
+/* 每个选项一整行，左边是字母，右边是单选框。 */
+#choices { display: grid; gap: 12px; }
+label {
+  display: flex;
+  font-size: 17px;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 10px 18px 10px 14px;
+  line-height: 1.5;
+  background: white;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+label span {
+  flex: 0 0 32px;
+  font: bold 18px/32px Consolas, monospace;
+  text-align: center;
+  border-radius: 6px;
+  background: #eff0f4;
+}
+input {
+  order: 1;
+  margin: 0 0 0 auto;
+  appearance: none;
+  flex: 0 0 20px;
+  height: 20px;
+  border: 2px solid #c7cbd4;
+  border-radius: 50%;
+}
+input:checked {
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 3px white;
+}
+label:has(:checked) {
+  background: #fff1e6;
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+input:checked + span { background: var(--orange); }
+@media (hover: hover) {
+  label:hover { border-color: var(--orange); }
+  button:enabled:hover { transform: translateY(-2px); }
+}
+
+/* 翻页按钮和隐私提示 */
+.controls { justify-content: space-between; margin-top: 26px; }
+button {
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-weight: bold;
+  color: inherit;
+  cursor: pointer;
+}
+button svg {
+  width: 21px;
+  stroke: currentColor;
+  stroke-width: 2.2px;
+  fill: none;
+}
+button:disabled { color: #9699a3; cursor: not-allowed; }
+.primary {
+  background: var(--orange);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px var(--ink);
+  min-width: 148px;
+}
+.primary:disabled { color: #47342e; background: #ffb286; }
+.primary:enabled:active { transform: translateY(3px); box-shadow: none; }
+footer {
+  justify-content: center;
+  padding: 26px 0;
+  color: #a2abc5;
+  font-size: 14px;
+}
+
+/* 窄屏缩短页头，给选项多留一点空间。 */
+@media (min-width: 961px) and (max-height: 850px) {
+  body::before { height: 322px; }
+  header { height: 256px; padding-top: 36px; }
+  h1 { font-size: 46px; }
+  header p { font-size: 18px; }
+  main { padding-block: 20px 24px; }
+  h2 { margin: 16px 0; }
+  label { min-height: 52px; padding-block: 8px; }
+  #choices { gap: 10px; }
+  .controls { margin-top: 20px; }
+  footer { padding: 18px 0; }
+}
+@media (max-width: 960px) {
+  header { padding-left: 16%; }
+  body::before { background-size: 100% 100%, 1020px 100%; }
+}
+@media (max-width: 720px) {
+  body::before {
+    height: 254px;
+    background-size: 100% 100%, 760px 100%;
+    background-position: center, 74% top;
+  }
+  header { height: 207px; padding: 32px 0 0 6%; }
+  h1 { font-size: clamp(26px, 7.4vw, 38px); margin: 9px 0; }
+  .brand { font-size: 10px; letter-spacing: 1px; gap: 6px; }
+  .brand svg { width: 16px; height: 14px; }
+  header p { font-size: 14px; letter-spacing: 0; }
+  main { padding: 20px 18px 24px; border-radius: 14px; }
+  .status { gap: 10px; }
+  .counter { font-size: 14px; }
+  .counter strong { font-size: 22px; }
+  #progress { gap: 3px; }
+  #progress span { height: 7px; }
+  .category { padding: 5px 7px; font-size: 12px; gap: 4px; }
+  h2 { margin: 17px 0; font-size: 19px; }
+  label { gap: 10px; padding: 10px; font-size: 15px; }
+  label span { flex-basis: 26px; font-size: 16px; line-height: 26px; }
+  input { flex-basis: 18px; height: 18px; }
+  .controls { margin-top: 20px; }
+  button { padding: 0 12px; font-size: 15px; }
+  .primary { min-width: 120px; }
+}
+@media (max-width: 370px) {
+  body::before { background-position: center, 69% top; }
+  header p { font-size: 13px; }
+}
+
+/* 文件自查和结果页 */
+[hidden] { display: none !important; }
+.eyebrow {
+  color: #ab4118;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+main p, small, details {
+  line-height: 1.75;
+  color: #454c62;
+}
+small { display: block; margin-top: 14px; }
+#scan h2, #result h2 { margin: 8px 0; }
+.file-box {
+  padding: 22px 14px;
+  border: 2px dashed #e5aa82;
+  border-radius: 12px;
+  background: #fff2e6;
+  text-align: center;
+}
+.file-box button { display: inline-flex; margin: 4px; background: white; }
+#chooseFolder { background: var(--ink); color: white; }
+#scanStatus { margin-top: 18px; font-weight: 700; line-height: 1.7; }
+details {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+#findings details div { font-size: 14px; }
+.link { margin: 12px auto 0; height: 32px; border: none; text-decoration: underline; font-size: 14px; }
+.report {
+  display: grid;
+  grid-template-columns: 51% 1fr;
+  gap: 30px;
+  align-items: center;
+}
+#poster { display: block; width: 100%; height: auto; border-radius: 10px; }
+#result h2 { font-size: 30px; }
+#result p { margin: 6px 0 14px; }
+#result h3 { font-size: 16px; margin: 16px 0 0; }
+#result .controls { margin-top: 16px; }
+#result .controls button { flex: 1; padding: 0 6px; }
+#save { width: 100%; }
+#formula { margin-top: 24px; }
+#breakdown { font-weight: bold; }
+@media (max-width: 720px) {
+  .report { grid-template-columns: 1fr; gap: 20px; }
+  #poster { max-width: 380px; margin: auto; }
+  #result h2 { font-size: 24px; }
+  #scan .controls { flex-wrap: wrap; }
+  .file-box button { width: 100%; margin: 4px 0; }
+}

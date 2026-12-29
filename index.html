@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="如果明天 AI 失控，你能活多久？回答 10 道题，可选本地 Skill 自查，领取你的生存指数海报。">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>AI 末日生存指数 · AI Doomsday Survival Score</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer 让浏览器先读完页面，再运行答题代码。 -->
+  <script src="score.js" defer></script>
+  <script src="scan.js" defer></script>
+  <script src="poster.js" defer></script>
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <!-- 用小方块画一颗像素爱心，不需要下载图标库。 -->
+      <svg width="23" height="20" viewBox="0 0 11 9" fill="currentColor" aria-hidden="true">
+        <path d="M1 0h3v1h1v1h1V1h1V0h3v1h1v4h-1v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5H0V1h1Z"/>
+        <path fill="#fff3d9" d="M1 2h2v1H2v1H1Z"/>
+      </svg>
+      <span lang="en">AI Doomsday Survival Score</span>
+    </div>
+    <h1><span>AI</span> 末日生存指数</h1>
+    <p>如果明天 AI 失控，你能活多久？</p>
+  </header>
+
+  <main>
+    <section id="quiz" aria-labelledby="question">
+      <div class="status">
+        <div class="counter"><strong id="number"></strong> / <span id="total"></span></div>
+        <div id="progress" aria-hidden="true"></div>
+        <span class="category">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>
+            <path d="M12 0v6m0 12v6M0 12h6m12 0h6"/>
+          </svg>
+          <span id="dimension"></span>
+        </span>
+      </div>
+
+      <!-- 每次换题都复用下面的标题和选项区。 -->
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="choices" role="radiogroup" aria-labelledby="question"></div>
+
+      <div class="controls">
+        <button id="previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          上一题
+        </button>
+        <button class="primary" id="next">
+          <span id="nextText">下一题</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="scan" hidden aria-labelledby="scanTitle">
+      <div class="eyebrow">10 / 10　·　答题完成</div>
+      <h2 id="scanTitle" tabindex="-1">要检查一下本地 Skill 吗？</h2>
+      <p>可选一步。选择一个 Skill 文件夹，检查联网、密钥访问、递归强制删除和命令执行线索。跳过不扣分。</p>
+      <div class="file-box">
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+        <input type="file" id="files" multiple hidden>
+        <button id="chooseFolder">选择 Skill 文件夹</button>
+        <button id="chooseFiles">选择文件</button>
+        <small>浏览器可能提示“上传”。文件仅在本页读取，不执行、不发送。请只选择要检查的内容。</small>
+      </div>
+      <div role="status" id="scanStatus"></div>
+      <div id="findings"></div>
+      <small>只检查常见文本格式。示例和注释也可能命中，未命中也可能漏检。实际权限请到工具设置中核对。</small>
+      <div class="controls">
+        <button id="review">返回检查</button>
+        <button class="primary" id="showResult">跳过，查看结果</button>
+      </div>
+      <button class="link" id="clearScan" hidden>清除扫描结果</button>
+    </section>
+
+    <section id="result" hidden aria-labelledby="resultTitle">
+      <div class="report">
+        <img id="poster" alt="我的 AI 末日生存指数" width="1080" height="1350">
+        <div>
+          <div class="eyebrow" id="scoreText"></div>
+          <h2 id="resultTitle" tabindex="-1"></h2>
+          <p id="comment"></p>
+          <h3>生存建议</h3>
+          <p id="tip"></p>
+          <button class="primary" id="save">下载海报 PNG ↓</button>
+          <div class="controls">
+            <button id="backToScan">返回扫描</button>
+            <button id="restart">重新测试</button>
+          </div>
+          <small>也可长按海报保存。图片不包含文件名或原始答案。</small>
+        </div>
+      </div>
+      <details id="formula">
+        <summary>我的分数怎么算？</summary>
+        <p>A、B、C、D 分别得 3、2、1、0 点。每项用所得点数除以满点，再乘 25 并四舍五入。四项相加得到总分。</p>
+        <div id="breakdown"></div>
+        <p id="scanSummary"></p>
+        <p>仅爆炸半径扣分，最低为 0。联网扣 1 分、密钥扣 2 分、递归强制删除扣 3 分、命令执行扣 2 分，每类只扣一次。</p>
+      </details>
+      <small>仅供娱乐和自查。生存时长是玩笑，分数不保证安全。</small>
+    </section>
+    <noscript>请在浏览器中启用 JavaScript 后刷新页面，才能开始答题。</noscript>
+  </main>
+
+  <footer>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/>
+    </svg>
+    全程本地运行，答案不会上传
+  </footer>
+</body>
+</html>

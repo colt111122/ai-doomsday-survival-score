@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>AI 末日生存指数 · 自测</title>
+<h1>评分与扫描自测</h1>
+<pre id="log"></pre>
+<script src="score.js"></script>
+<script src="scan.js"></script>
+<script src="poster.js"></script>
+<script>
+  // 双击运行。这里的文件都是临时生成的测试文本，不会执行，也不用选择真实目录。
+  const log = document.querySelector("#log");
+  function check(ok, name) {
+    if (!ok) throw new Error(name);
+    log.textContent += "✓ " + name + "\n";
+  }
+
+  async function test() {
+    const sample = [];
+    for (const dimension of Object.keys(advice)) {
+      const count = ["爆炸半径", "急停开关"].includes(dimension) ? 2 : 3;
+      for (let i = 0; i < count; i++) sample.push({ dimension });
+    }
+    const best = Array(10).fill(0);
+    const worst = Array(10).fill(3);
+    check(calculateScore(sample, best).total === 100, "全 A 满分");
+    check(calculateScore(sample, worst, 8).total === 0, "全 D 扫描后不出现负分");
+    check(calculateScore(sample, Array(10).fill(1)).total === 68, "各维度先取整");
+    check(calculateScore(sample, [3,3,0,0,0,0,0,0,0,0], 8).total === 75, "扣分不溢出到别的维度");
+    for (const rating of ratings) {
+      check(ratings.find(r => rating.min >= r.min) === rating, "评级边界 " + rating.min);
+    }
+    const files = [
+      new File(["curl\nwget https://example.test\nAPI_KEY"], "SKILL.md"),
+      new File([".ssh token\nrm -rf\neval exec"], "tool.sh"),
+      new File(["token"], ".env"),
+      new File(["curl"], "data.png"),
+      new File(["x".repeat(1048577)], "large.md")
+    ];
+    const report = await scanFiles(files);
+    check(report.read === 2 && report.skipped === 3, "过滤文件类型和大小");
+    check(report.hits.length === 4 && report.penalty === 8, "四类命中且同类不重复扣分");
+    check(report.hits[1].count === 2 && report.hits[1].examples[0].endsWith("第 3 行"), "文件计数和行号");
+    check(!isSkillFile("skill/.git/info.txt") && !isSkillFile("node_modules/a.js"), "排除内部目录");
+    for (const [index, keywords] of [["curl","wget","http","https"],[".ssh","API_KEY","token"],["rm -rf","rm -fr","rm -r -f"],["eval","exec"]].entries()) {
+      check(keywords.every(key => rules[index].pattern.test(key)), rules[index].name + "关键词");
+    }
+    const clean = await scanFiles([new File(["just a note"], "readme.md")]);
+    check(clean.penalty === 0, "无命中不扣分");
+    const bad = await scanFiles([{name:"bad.md", size:1, text() { throw new Error(); }}]);
+    check(bad.errors === 1 && bad.read === 0, "处理读取失败");
+    const png = makePoster(calculateScore(sample, best), false);
+    check(png.startsWith("data:image/png;base64,"), "生成 PNG");
+    log.textContent += "全部通过";
+  }
+  test().catch(error => log.textContent += "失败 " + error.message);
+</script>
+</html>
