@@ -5,13 +5,13 @@
 
 用 10 道单选题和一次可选的本地 Skill 文本扫描，看看自己有多依赖 AI，再带走一张可以分享的生存指数海报。
 
-[English](#english) · [评分代码](score.js) · [扫描规则](scan.js) · [示例海报](docs/poster.png) · [MIT](LICENSE)
+**[立即测评 ↗](https://colt111122.github.io/ai-doomsday-survival-score/)** · [English](#english) · [评分代码](score.js) · [扫描规则](scan.js) · [示例海报](docs/poster.png) · [MIT](LICENSE)
 
 ![AI 末日生存指数首题，像素城市里的人与机器人](docs/preview.png)
 
 ## 开始测评
 
-1. 从 GitHub 的 **Code → Download ZIP** 下载源码，解压整个目录，双击 `index.html`。无需安装、注册或启动服务器。
+1. [在线打开测评](https://colt111122.github.io/ai-doomsday-survival-score/)，或[下载源码 ZIP](https://github.com/colt111122/ai-doomsday-survival-score/archive/refs/heads/main.zip)，解压整个目录后双击 `index.html`。无需安装、注册或启动服务器。
 2. 按照自己平时的实际操作答完 10 题。账号绑定情况由你回答，网页不会登录或查询你的账号。
 3. 可选一个 Skill 文件夹，也可以只选几个文件。不支持目录选择时用“选择文件”。跳过、清除或没有读到有效文本，均只按问卷计分。
 4. 查看评级和建议，展开“我的分数怎么算？”核对分数。点击“下载海报 PNG”保存 1080 × 1350 图片，手机也可以长按保存。
@@ -70,6 +70,8 @@
 ---
 
 ## English
+
+[Take the quiz online](https://colt111122.github.io/ai-doomsday-survival-score/) · [Download the source](https://github.com/colt111122/ai-doomsday-survival-score/archive/refs/heads/main.zip)
 
 **If AI goes rogue tomorrow, how long do you survive?** Take a 10-question quiz in Chinese, optionally check local AI skill files, and save a shareable [score poster](docs/poster.png).
 
